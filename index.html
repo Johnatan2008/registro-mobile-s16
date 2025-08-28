@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoPlanner - Tarefas Sustentáveis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>EcoPlanner</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="task-list-title">
+      <h2 id="task-list-title">Suas Tarefas</h2>
+      <ul class="task-list">
+        <li class="task" role="checkbox" tabindex="0" aria-checked="false">
+          <span>Plantar uma árvore</span>
+          <button aria-label="Marcar como concluída" class="complete-btn">✓</button>
+        </li>
+        <li class="task" role="checkbox" tabindex="0" aria-checked="false">
+          <span>Separar lixo reciclável</span>
+          <button aria-label="Marcar como concluída" class="complete-btn">✓</button>
+        </li>
+        <li class="task" role="checkbox" tabindex="0" aria-checked="false">
+          <span>Utilizar transporte público</span>
+          <button aria-label="Marcar como concluída" class="complete-btn">✓</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 SustentaApp</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.complete-btn').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        const task = this.parentElement;
+        const isChecked = task.getAttribute('aria-checked') === 'true';
+        task.setAttribute('aria-checked', !isChecked);
+        task.classList.toggle('checked');
+      });
+    });
+  </script>
+</body>
+</html>
